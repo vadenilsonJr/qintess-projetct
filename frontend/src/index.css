@@ -66,3 +66,12 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+/* Modo claro */
+input::placeholder {
+  color: #6c757d;
+}
+
+/* Modo escuro (body.bg-dark já é aplicado pela Navbar) */
+body.bg-dark input::placeholder {
+  color: #ccc !important;
+}

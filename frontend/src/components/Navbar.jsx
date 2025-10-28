@@ -16,39 +16,53 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`navbar navbar-expand-lg ${
-        dark ? "navbar-dark bg-black" : "navbar-dark bg-dark"
-      } px-3 mb-4 shadow-sm`}
+      className="navbar navbar-expand-lg px-3 mb-4 shadow-sm"
+      style={{
+        backgroundColor: dark ? "#121212" : "#6A0DAD", // roxo no claro, escuro no dark
+        transition: "background-color 0.3s ease",
+      }}
     >
-      <Link to="/" className="navbar-brand fw-bold">
-        <span className="text-info">Qintess</span> • Cadastros
+      {/* 🔹 Logo Qintess (horizontal, sem texto adicional) */}
+      <Link to="/" className="navbar-brand d-flex align-items-center">
+        <img
+          src="/qintess-logo.png"
+          alt="Logo Qintess"
+          className="d-inline-block align-text-top"
+          style={{
+            height: "42px", // altura reduzida, largura automática
+            width: "auto",
+            filter: dark ? "invert(1)" : "none",
+            transition: "filter 0.3s ease, transform 0.2s ease",
+          }}
+        />
       </Link>
 
-      <div className="navbar-nav me-auto">
+      {/* 🔹 Navegação principal */}
+      <div className="navbar-nav ms-auto d-flex align-items-center">
         <Link
           to="/dashboard"
           className={`nav-link ${
             pathname === "/dashboard" ? "active fw-semibold" : ""
           }`}
+          style={{
+            color: "white",
+            opacity: pathname === "/dashboard" ? 1 : 0.85,
+            transition: "opacity 0.2s ease",
+          }}
         >
           Funcionários & Dependentes
         </Link>
-        <Link
-          to="/api-tester"
-          className={`nav-link ${
-            pathname === "/api-tester" ? "active fw-semibold" : ""
-          }`}
-        >
-          Teste API
-        </Link>
-      </div>
 
-      <button
-        className={`btn btn-sm ${dark ? "btn-light" : "btn-outline-light"}`}
-        onClick={() => setDark((v) => !v)}
-      >
-        {dark ? "☀️ Claro" : "🌙 Escuro"}
-      </button>
+        {/* 🔹 Botão modo claro/escuro */}
+        <button
+          className={`btn btn-sm ms-3 ${
+            dark ? "btn-light" : "btn-outline-light"
+          }`}
+          onClick={() => setDark((v) => !v)}
+        >
+          {dark ? "☀️ Claro" : "🌙 Escuro"}
+        </button>
+      </div>
     </nav>
   );
 }
