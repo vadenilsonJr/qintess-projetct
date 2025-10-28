@@ -15,6 +15,7 @@ node_modules/
 *.local
 
 # Environment files in all directories
+.env
 **/.env
 **/.env.local
 **/.env.development.local
@@ -59,3 +60,5 @@ Thumbs.db
 .cache/
 .temp/
 .eslintcache
+
+*.md
