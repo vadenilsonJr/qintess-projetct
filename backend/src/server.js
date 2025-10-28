@@ -1,4 +1,4 @@
-const app = require('./app');
-const PORT = process.env.PORT || 3000;
+const app = require("./app");
+const PORT = process.env.PORT || 4002;
 
-app.listen(PORT, () => console.log(`🚀 Servidor rodando na porta ${PORT}`));
+app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));

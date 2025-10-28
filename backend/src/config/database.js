@@ -1,20 +1,35 @@
 const path = require("path");
-require("dotenv").config({ path: path.resolve(__dirname, "../../.env") });
+const dotenv = require("dotenv");
 
-console.log("ENV CHECK:");
-console.log("DB_HOST:", process.env.DB_HOST);
-console.log("DB_PORT:", process.env.DB_PORT);
-console.log("DB_USER:", process.env.DB_USER);
-console.log("DB_PASS:", JSON.stringify(process.env.DB_PASS));
-console.log("DB_NAME:", process.env.DB_NAME);
+// Detecta qual arquivo .env deve ser usado
+const envFile =
+  process.env.NODE_ENV === "production"
+    ? ".env"
+    : `.env.${process.env.NODE_ENV || "development"}`;
+
+dotenv.config({ path: path.resolve(process.cwd(), envFile) });
+
+// Carrega o módulo de configuração correspondente
+const environments = {
+  development: require("./env/development"),
+  production: require("./env/production"),
+  test: require("./env/test"),
+};
+
+const currentEnv = process.env.NODE_ENV || "development";
+const config = environments[currentEnv];
+
+console.log("Sequelize carregando ambiente:", currentEnv);
+console.log("DB_HOST:", config.db.host);
+console.log("DB_NAME:", config.db.name);
 
 module.exports = {
   dialect: "postgres",
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  username: process.env.DB_USER,
-  password: process.env.DB_PASS,
-  database: process.env.DB_NAME,
+  host: config.db.host,
+  port: config.db.port,
+  username: config.db.user,
+  password: config.db.pass,
+  database: config.db.name,
   define: {
     timestamps: true,
     underscored: true,

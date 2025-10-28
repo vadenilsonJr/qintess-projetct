@@ -6,6 +6,14 @@ class DependenteService {
     return await DependenteRepository.findAll();
   }
 
+  async obterPorId(id) {
+    const dependente = await DependenteRepository.findById(id);
+    if (!dependente) {
+      throw new AppError("Dependente não encontrado", 404);
+    }
+    return dependente;
+  }
+
   async criar({ funcionario_id, name, telefone, status }) {
     if (!funcionario_id && funcionario_id !== 0) {
       throw new AppError("ID do funcionário é obrigatório", 400);
@@ -14,10 +22,16 @@ class DependenteService {
       throw new AppError("Nome do dependente é obrigatório", 400);
     }
     if (name.length < 3) {
-      throw new AppError("Nome do dependente deve ter ao menos 3 caracteres", 400);
+      throw new AppError(
+        "Nome do dependente deve ter ao menos 3 caracteres",
+        400
+      );
     }
     if (!/^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$/.test(name)) {
-      throw new AppError("Nome do dependente deve conter apenas letras e espaços", 400);
+      throw new AppError(
+        "Nome do dependente deve conter apenas letras e espaços",
+        400
+      );
     }
     if (!telefone || !telefone.trim()) {
       throw new AppError("Telefone do dependente é obrigatório", 400);
@@ -45,10 +59,16 @@ class DependenteService {
       throw new AppError("Nome do dependente é obrigatório", 400);
     }
     if (name.length < 3) {
-      throw new AppError("Nome do dependente deve ter ao menos 3 caracteres", 400);
+      throw new AppError(
+        "Nome do dependente deve ter ao menos 3 caracteres",
+        400
+      );
     }
     if (!/^[A-Za-zÀ-ÖØ-öø-ÿ\\s]+$/.test(name)) {
-      throw new AppError("Nome do dependente deve conter apenas letras e espaços", 400);
+      throw new AppError(
+        "Nome do dependente deve conter apenas letras e espaços",
+        400
+      );
     }
     if (!telefone || !telefone.trim()) {
       throw new AppError("Telefone do dependente é obrigatório", 400);

@@ -6,6 +6,14 @@ class FuncionarioService {
     return await FuncionarioRepository.findAll();
   }
 
+  async buscarPorId(id) {
+    const funcionario = await FuncionarioRepository.findById(id);
+    if (!funcionario) {
+      throw new AppError("Funcionário não encontrado", 404);
+    }
+    return funcionario;
+  }
+
   async criar({ name, email }) {
     if (!name || !name.trim()) {
       throw new AppError("Nome do funcionário é obrigatório", 400);
