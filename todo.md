@@ -1,10 +1,10 @@
 ``` 
 ## Lista de alterações: 
-- [ ] Criar o .gitignore
-- [ ] Criar uma pasta chamada Service 
+- [X] Criar o .gitignore
+- [X] Criar uma pasta chamada Service 
 	- [ ] Criar os serviços que serão consumidos nos Controllers 
-		- [ ] DependenteService
-		- [ ] FuncionarioService
+		- [X] DependenteService
+		- [X] FuncionarioService
 - [ ] Na pasta Models 
 	- [ ] Criar as validações para cada Campo das entidades 
 		- [ ] Dependente
