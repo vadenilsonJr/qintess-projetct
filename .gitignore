@@ -13,11 +13,6 @@ yarn-debug.log*
 yarn-error.log*
 sequelize-debug.log
 
-# Ambientes e variáveis sensíveis
-.env
-.env.development
-.env.test
-.env.production
 
 # Build e cache
 dist/
