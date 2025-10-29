@@ -46,6 +46,21 @@ services:
     networks:
       - qintess_net
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: qintess_frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:3000/qintess
+    networks:
+      - qintess_net
+
 volumes:
   pg_data:
 
