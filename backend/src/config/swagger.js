@@ -19,7 +19,7 @@ const swaggerSpec = swaggerJsDoc({
 
 const options = {
   customCssUrl:
-    "https://cdn.jsdelivr.net/npm/swagger-ui-themes@3.0.0/themes/3.x/theme-flattop.css", // escolha outro se quiser
+    "https://cdn.jsdelivr.net/npm/swagger-ui-themes@3.0.0/themes/3.x/theme-flattop.css",
   swaggerOptions: {
     docExpansion: "none",
     defaultModelsExpandDepth: -1,
@@ -27,8 +27,7 @@ const options = {
 };
 
 function setupSwagger(app) {
-  app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec, options));
-  console.log(`📄 Swagger disponível em: http://localhost:${port}/api-docs`);
+  app.use("/swagger", swaggerUi.serve, swaggerUi.setup(swaggerSpec, options));
 }
 
 module.exports = setupSwagger;

@@ -8,7 +8,7 @@ class AppError extends Error {
   }
 }
 
-const errorHandler = (err, req, res, next) => {
+const errorHandler = (err, req, res) => {
   logger.error(`[${req.method}] ${req.originalUrl} - ${err.message}`);
 
   if (err instanceof AppError) {
@@ -19,7 +19,7 @@ const errorHandler = (err, req, res, next) => {
   }
 
   if (err.name === "SequelizeValidationError") {
-    const details = err.errors.map(e => e.message);
+    const details = err.errors.map((e) => e.message);
     return res.status(400).json({ error: "Erro de validação", details });
   }
 

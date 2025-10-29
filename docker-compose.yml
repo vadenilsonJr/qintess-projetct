@@ -6,9 +6,9 @@ services:
     container_name: qintess_db
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: qintess
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:-postgres}
+      POSTGRES_DB: ${DB_NAME:-qintess}
     ports:
       - "5432:5432"
     volumes:
@@ -16,7 +16,11 @@ services:
     networks:
       - qintess_net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d qintess"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-qintess}",
+        ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -29,16 +33,12 @@ services:
     restart: always
     depends_on:
       db:
-        condition: service_healthy   
+        condition: service_healthy
     env_file:
-      - .env                         
+      - .env
     environment:
-      DB_HOST: db                    
-      DB_PORT: 5432
-      DB_USER: postgres
-      DB_PASS: postgres
-      DB_NAME: qintess
-      NODE_ENV: development
+      NODE_ENV: production
+      DB_HOST: db
     command: >
       sh -c "npx sequelize-cli db:migrate && npm start"
     ports:

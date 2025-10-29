@@ -1,7 +1,6 @@
 const path = require("path");
 const dotenv = require("dotenv");
 
-// seleciona qual .env usar
 const envFile =
   process.env.NODE_ENV === "production"
     ? ".env"

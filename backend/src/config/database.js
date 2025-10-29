@@ -1,7 +1,6 @@
 const path = require("path");
 const dotenv = require("dotenv");
 
-// Detecta qual arquivo .env deve ser usado
 const envFile =
   process.env.NODE_ENV === "production"
     ? ".env"
@@ -9,7 +8,6 @@ const envFile =
 
 dotenv.config({ path: path.resolve(process.cwd(), envFile) });
 
-// Carrega o módulo de configuração correspondente
 const environments = {
   development: require("./env/development"),
   production: require("./env/production"),

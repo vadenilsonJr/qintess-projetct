@@ -36,7 +36,7 @@ function useDarkMode() {
 }
 
 export default function Dashboard() {
-  const dark = useDarkMode(); // ✅ Agora segue o tema da Navbar automaticamente
+  const dark = useDarkMode();
 
   const [funcionarios, setFuncionarios] = useState([]);
   const [dependentes, setDependentes] = useState([]);
@@ -57,7 +57,6 @@ export default function Dashboard() {
 
   const themeColor = "#6A0DAD";
 
-  // ====== FUNCIONÁRIOS ======
   const fetchFuncionarios = async () => {
     try {
       const res = await getFuncionarios();
@@ -128,7 +127,6 @@ export default function Dashboard() {
     }
   };
 
-  // ====== DEPENDENTES ======
   const submitDependente = async (e) => {
     e.preventDefault();
     if (!selected)
@@ -167,7 +165,6 @@ export default function Dashboard() {
     }
   };
 
-  // ====== INTERFACE ======
   return (
     <div
       className={`container-fluid pb-5 px-3 ${
@@ -185,28 +182,17 @@ export default function Dashboard() {
           Funcionários & Dependentes
         </h4>
         <input
-          className="form-control"
-          placeholder="🔍 Buscar funcionário por nome, e-mail ou ID"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          className="form-control border-2"
           style={{
             maxWidth: 400,
             borderColor: themeColor,
             backgroundColor: dark ? "#242424" : "#fff",
             color: dark ? "#f1f1f1" : "#212529",
           }}
+          placeholder="🔍 Buscar funcionário por nome, e-mail ou ID"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
         />
-
-        {/* 🔸 Estilo do placeholder dinâmico */}
-        <style>
-          {`
-    input::placeholder {
-      color: ${dark ? "#ccc" : "#6c757d"};
-      opacity: 1;
-      transition: color 0.3s ease;
-    }
-  `}
-        </style>
       </div>
 
       <div className="row g-4">

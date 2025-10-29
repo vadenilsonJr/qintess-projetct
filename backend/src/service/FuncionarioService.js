@@ -7,44 +7,53 @@ class FuncionarioService {
   }
 
   async buscarPorId(id) {
-    const funcionario = await FuncionarioRepository.findById(id);
-    if (!funcionario) {
-      throw new AppError("Funcionário não encontrado", 404);
-    }
-    return funcionario;
+    return await this.validateFuncionario(id);
   }
 
   async criar({ name, email }) {
-    if (!name || !name.trim()) {
-      throw new AppError("Nome do funcionário é obrigatório", 400);
-    }
-    if (!email || !email.trim()) {
-      throw new AppError("Email do funcionário é obrigatório", 400);
-    }
+    this.validateName(name);
+    this.validateEmail(email);
+
     return await FuncionarioRepository.create({ name, email });
   }
 
   async atualizar(id, { name, email }) {
-    const funcionario = await FuncionarioRepository.findById(id);
-    if (!funcionario) throw new AppError("Funcionário não encontrado", 404);
+    const funcionario = await this.validateFuncionario(id);
 
-    if (!name || !name.trim()) {
-      throw new AppError("Nome do funcionário é obrigatório", 400);
-    }
-    if (!email || !email.trim()) {
-      throw new AppError("Email do funcionário é obrigatório", 400);
-    }
+    this.validateName(name);
+    this.validateEmail(email);
 
     await funcionario.update({ name, email });
     return funcionario;
   }
 
   async remover(id) {
-    const funcionario = await FuncionarioRepository.findById(id);
-    if (!funcionario) throw new AppError("Funcionário não encontrado", 404);
+    await this.validateFuncionario(id);
 
     await FuncionarioRepository.delete(id);
     return true;
+  }
+
+  validateName(name) {
+    const isNameEmpty = !name || !name.trim();
+    if (isNameEmpty) {
+      throw new AppError("Nome do funcionário é obrigatório", 400);
+    }
+  }
+
+  validateEmail(email) {
+    const isEmailEmpty = !email || !email.trim();
+    if (isEmailEmpty) {
+      throw new AppError("Email do funcionário é obrigatório", 400);
+    }
+  }
+
+  async validateFuncionario(id) {
+    const funcionario = await FuncionarioRepository.findById(id);
+    if (!funcionario) {
+      throw new AppError("Funcionário não encontrado", 404);
+    }
+    return funcionario;
   }
 }
 

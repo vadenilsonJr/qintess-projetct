@@ -1,5 +1,5 @@
 const DependenteService = require("../service/DependenteService");
-const { create, list } = require("./funcionarioController");
+// const { create, list } = require("./FuncionarioController");
 
 module.exports = {
   async list(req, res) {

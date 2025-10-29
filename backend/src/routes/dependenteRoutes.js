@@ -1,5 +1,5 @@
 const { Router } = require("express");
-const dependenteController = require("../controllers/dependenteController");
+const dependenteController = require("../controllers/DependenteController");
 const router = Router();
 
 /**

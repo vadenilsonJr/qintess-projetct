@@ -18,7 +18,7 @@ export default function Navbar() {
     <nav
       className="navbar navbar-expand-lg px-3 mb-4 shadow-sm"
       style={{
-        backgroundColor: dark ? "#121212" : "#6A0DAD", // roxo no claro, escuro no dark
+        backgroundColor: dark ? "#121212" : "#6A0DAD",
         transition: "background-color 0.3s ease",
       }}
     >
@@ -29,7 +29,7 @@ export default function Navbar() {
           alt="Logo Qintess"
           className="d-inline-block align-text-top"
           style={{
-            height: "42px", // altura reduzida, largura automática
+            height: "42px",
             width: "auto",
             filter: dark ? "invert(1)" : "none",
             transition: "filter 0.3s ease, transform 0.2s ease",

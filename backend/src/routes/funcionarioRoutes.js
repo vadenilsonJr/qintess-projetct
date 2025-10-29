@@ -1,5 +1,5 @@
 const { Router } = require("express");
-const funcionarioController = require("../controllers/funcionarioController");
+const FuncionarioController = require("../controllers/FuncionarioController");
 const router = Router();
 
 /**
@@ -19,7 +19,7 @@ const router = Router();
  *       200:
  *         description: Lista de funcionários retornada com sucesso
  */
-router.get("/funcionarios", funcionarioController.list);
+router.get("/funcionarios", FuncionarioController.list);
 
 /**
  * @swagger
@@ -39,7 +39,7 @@ router.get("/funcionarios", funcionarioController.list);
  *       404:
  *         description: Funcionário não encontrado
  */
-router.get("/funcionario/:id", funcionarioController.getById);
+router.get("/funcionario/:id", FuncionarioController.getById);
 
 /**
  * @swagger
@@ -63,7 +63,7 @@ router.get("/funcionario/:id", funcionarioController.getById);
  *       400:
  *         description: Erro de validação
  */
-router.post("/funcionario", funcionarioController.create);
+router.post("/funcionario", FuncionarioController.create);
 
 /**
  * @swagger
@@ -91,7 +91,7 @@ router.post("/funcionario", funcionarioController.create);
  *       404:
  *         description: Funcionário não encontrado
  */
-router.put("/funcionario/:id", funcionarioController.update);
+router.put("/funcionario/:id", FuncionarioController.update);
 
 /**
  * @swagger
@@ -110,6 +110,6 @@ router.put("/funcionario/:id", funcionarioController.update);
  *       404:
  *         description: Funcionário não encontrado
  */
-router.delete("/funcionario/:id", funcionarioController.delete);
+router.delete("/funcionario/:id", FuncionarioController.delete);
 
 module.exports = router;

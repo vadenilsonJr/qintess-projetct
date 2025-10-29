@@ -15,7 +15,7 @@ class FuncionarioRepository {
 
   async update(id, data) {
     const [affected] = await Funcionario.update(data, { where: { id } });
-    return affected; // número de linhas afetadas
+    return affected;
   }
 
   async delete(id) {

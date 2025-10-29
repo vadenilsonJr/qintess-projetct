@@ -1,64 +1,78 @@
-# Root level environment files
-/.env
-.env
+# =========================================
+# Node.js / Express / Sequelize Project
+# =========================================
 
-# Dependencies
-/node_modules
+# Dependências
 node_modules/
-/.pnp
-.pnp.js
 
-# Build outputs
-/dist
-/build
-/dist-ssr
-*.local
-
-# Environment files in all directories
-.env
-**/.env
-**/.env.local
-**/.env.development.local
-**/.env.test.local
-**/.env.production.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Logs
-logs
+# Logs e relatórios
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+sequelize-debug.log
 
-# Testing
-/coverage
+# Ambientes e variáveis sensíveis
+.env
+.env.development
+.env.test
+.env.production
+
+# Build e cache
+dist/
+build/
+.cache/
+.tmp/
+
+# Banco de dados local (SQLite)
+*.sqlite
+*.sqlite3
+
+# Arquivos do sistema / IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Testes e cobertura
+coverage/
+.nyc_output/
+jest*.json
 
 # Docker
-.docker/data/
+docker-compose.override.yml
+.docker/
+.dockerignore
 
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+# Relatórios e pacotes temporários
+*.tgz
+*.tar
+*.zip
 
-# Cache directories
-.cache/
-.temp/
-.eslintcache
-
+# Markdown (mantém os principais)
 *.md
+!README.md
+!todo.md
+
+# Tipagem / TS build
+*.tsbuildinfo
+
+# Cache de pacotes
+.pnpm-store/
+.yarn-integrity
+
+# Arquivos de debug e lock temporários
+*.pid
+*.seed
+*.pid.lock
+*.bak
+*.tmp
+
+# Imagens e uploads locais
+uploads/
+public/uploads/
+
+# Sequelize temp
+.sequelize/
